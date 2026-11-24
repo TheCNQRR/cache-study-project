@@ -9,6 +9,7 @@ import by.java.enterprise.exception.InvalidCredentialsException;
 import by.java.enterprise.kafka.producer.UserEventProducer;
 import by.java.enterprise.model.User;
 import by.java.enterprise.repository.UserRepository;
+import io.micrometer.observation.annotation.Observed;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -40,6 +41,7 @@ public class AuthService {
         this.userEventProducer = userEventProducer;
     }
 
+    @Observed(name = "auth.register", contextualName = "user-registration")
     public UserResponse register(RegisterRequest request) {
         if (userRepository.findByUsername(request.username()).isPresent()) {
             throw new DuplicateUsernameException("User with username {" + request.username() + "} already exists");

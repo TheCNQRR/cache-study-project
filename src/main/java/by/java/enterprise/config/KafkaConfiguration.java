@@ -1,5 +1,6 @@
 package by.java.enterprise.config;
 
+import io.micrometer.observation.ObservationRegistry;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -33,7 +34,15 @@ public class KafkaConfiguration {
     }
 
     @Bean
-    KafkaTemplate<String, Object> kafkaTemplate() {
-        return new KafkaTemplate<>(producerFactory());
+    public KafkaTemplate<String, Object> kafkaTemplate(
+            ProducerFactory<String, Object> producerFactory,
+            ObservationRegistry observationRegistry) {
+
+        KafkaTemplate<String, Object> template = new KafkaTemplate<>(producerFactory);
+
+        template.setObservationEnabled(true);
+        template.setObservationRegistry(observationRegistry);
+
+        return template;
     }
 }
