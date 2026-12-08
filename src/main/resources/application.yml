@@ -108,6 +108,13 @@ management:
     circuitbreakers:
       enabled: true
 
+
+services:
+  chat:
+    base-url: http://chat-service:8081
+    response-timeout-ms: 800
+    connect-timeout-ms: 500
+
 ---
 spring:
   config:
